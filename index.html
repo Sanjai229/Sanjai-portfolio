@@ -549,6 +549,7 @@
     .project-card:nth-child(2) { animation-delay: 0.32s; }
     .project-card:nth-child(3) { animation-delay: 0.44s; }
     .project-card:nth-child(4) { animation-delay: 0.56s; }
+    .project-card:nth-child(5) { animation-delay: 0.68s; }
  
     /* ── Print styles ── */
     @media print {
@@ -665,11 +666,11 @@
  
       <!-- PROJECT 1 -->
       <div class="project-card card-warm">
-        <div class="card-number">01 <span class="status-tag">In progress · delivery Nov 2026</span></div>
+        <div class="card-number">01 <span class="status-tag">Industry project · Aug - Nov 2026</span></div>
         <h2 class="project-title">AI-Powered Startup Assessment Platform</h2>
         <p class="project-subtitle">
-          Capstone project with an industry partner - a website where founders upload
-          their pitch deck or business plan and get back a report and a score
+          Capstone project with an industry partner - an engine that reads a startup's
+          pitch deck and financial model and scores how ready it is for investment
         </p>
  
         <div class="card-row">
@@ -679,24 +680,48 @@
               Startup accelerators and investors get far more applications than they can
               read properly. Going through them by hand is slow, and two reviewers often
               score the same pitch differently.<br><br>
-              Our industry partner asked us to build a platform where a founder uploads a
-              pitch deck, business plan or summary, and gets back a written assessment and
-              a <strong>readiness score</strong> - based on the same things a human
-              reviewer would look for.
+              Our client asked for an engine that gives every startup a
+              <strong>readiness score out of 100</strong> across nine areas, such as
+              market, traction and financials - plus a report explaining the score.
             </p>
           </div>
           <div>
             <p class="card-section-title blue">My Role</p>
             <p class="card-text">
-              I'm the <strong>Scrum Master</strong> for a team of five. I plan our sprints
-              in Jira and help run the weekly meeting with the client.<br><br>
-              On the technical side, I build the part that <strong>reads the uploaded
-              files</strong>. It takes PDFs, slide decks and plain text, pulls out the
-              sections and numbers, and passes clean data to the scoring step. Getting
-              useful data out of documents that people wrote by hand is the hardest part
-              of the whole thing.
+              I was the <strong>Scrum Master</strong> for a team of five. I set up our
+              Jira board and planned the sprints.<br><br>
+              On the technical side, I built the <strong>financial part</strong> of the
+              engine. It reads the founder's spreadsheet, works out the numbers an
+              investor cares about, and checks whether the pitch deck's claims match
+              the founder's own figures.
             </p>
           </div>
+        </div>
+ 
+        <div class="metrics-block">
+          <p class="card-section-title green">What I Built</p>
+          <div class="metrics-row">
+            <div class="metric-box o">
+              <div class="metric-val">4</div>
+              <div class="metric-label">Spreadsheet layouts read</div>
+            </div>
+            <div class="metric-box b">
+              <div class="metric-val">6</div>
+              <div class="metric-label">Investor metrics</div>
+            </div>
+            <div class="metric-box g">
+              <div class="metric-val">73</div>
+              <div class="metric-label">Test checks passing</div>
+            </div>
+            <div class="metric-box o">
+              <div class="metric-val">3</div>
+              <div class="metric-label">Hidden bugs caught</div>
+            </div>
+          </div>
+          <p class="metric-note">
+            The checker caught all 6 planted contradictions in the test deck and raised
+            no false alarms on the 12 claims that were true.
+          </p>
         </div>
  
         <div class="card-divider"></div>
@@ -705,32 +730,35 @@
           <div>
             <p class="card-section-title orange">How It Works</p>
             <p class="card-text">
-              Every founder writes their documents differently, so there is no fixed layout
-              to rely on. My code tidies them all into one shared format.<br><br>
-              The scoring step then uses <strong>LLMs</strong> to check each submission
-              against set criteria and write a short report with a number attached. We
-              build in sprints and agree what to do next at the weekly client meeting,
-              rather than planning everything upfront.
+              Founders lay out spreadsheets in many ways. My reader handles the three
+              formats the client named, plus a messy one with no clear labels. It
+              records the <strong>source cell</strong> for every number, so any figure in
+              the report can be traced back.<br><br>
+              Revenue, gross profit, burn, runway, LTV and CAC payback are worked out
+              with <strong>plain arithmetic, not AI</strong>, so every result can be
+              checked by hand. If the deck's claim is more than 20% away from the
+              spreadsheet, it gets flagged.
             </p>
           </div>
           <div>
-            <p class="card-section-title green">What I'm Learning</p>
+            <p class="card-section-title green">What I Learned</p>
             <p class="card-text">
-              Building for a client is very different from a university assignment. The
-              scope changes, finishing on time matters more than making it perfect, and
-              the client cares whether the score makes sense - not which model produced it.<br><br>
-              Being Scrum Master has also shown me how much of the work is simply
-              <strong>keeping people moving in the same direction</strong>.
+              I worked out every expected answer by hand <strong>before</strong> writing
+              the code. That caught three bugs that gave believable numbers instead of
+              errors - like reading annual costs as monthly. Without known answers, none
+              of them would have been noticed.<br><br>
+              Working for a real client also taught me that a score only matters if
+              someone can explain and defend it.
             </p>
           </div>
         </div>
  
         <div class="tags-block">
           <div class="tags">
-            <span class="tag tag-o">LLMs</span>
-            <span class="tag tag-o">Document Parsing</span>
-            <span class="tag tag-b">Python</span>
-            <span class="tag tag-b">Data Extraction</span>
+            <span class="tag tag-o">Python</span>
+            <span class="tag tag-o">openpyxl</span>
+            <span class="tag tag-b">Financial Metrics</span>
+            <span class="tag tag-b">Testing</span>
             <span class="tag tag-g">Agile / Scrum</span>
             <span class="tag tag-g">Jira</span>
             <span class="tag tag-w">Industry Project</span>
@@ -738,15 +766,130 @@
         </div>
  
         <div class="links-block">
-          <p class="metric-note">
-            Full write-up and results to follow after the final delivery in November 2026.
-          </p>
+          <div class="card-links">
+            <a class="card-link" href="https://github.com/Sanjai229/AI-Powered-Startup-Assessment-Screening-Platform" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View GitHub
+            </a>
+          </div>
         </div>
       </div>
  
       <!-- PROJECT 2 -->
+      <div class="project-card card-blue">
+        <div class="card-number">02 <span class="status-tag">In progress · dashboard Dec 2026</span></div>
+        <h2 class="project-title">Electricity Demand &amp; Price Data Pipeline</h2>
+        <p class="project-subtitle">
+          An end-to-end pipeline on a year of Australian electricity and weather data -
+          from raw downloads to a tested star schema, mentored by a data professional
+          at Accenture
+        </p>
+ 
+        <div class="card-row">
+          <div>
+            <p class="card-section-title orange">The Question</p>
+            <p class="card-text">
+              How do weather and time of day drive electricity demand and prices across
+              the five regions of the National Electricity Market?<br><br>
+              It's written for an analyst at an energy retailer who needs to know when
+              demand and prices peak, and how much of that is down to the weather.
+            </p>
+          </div>
+          <div>
+            <p class="card-section-title blue">What I Built</p>
+            <p class="card-text">
+              <strong>Python</strong> scripts download 12 months of 5-minute price and
+              demand data from AEMO and daily weather from the Bureau of Meteorology,
+              then load it into <strong>PostgreSQL</strong>.<br><br>
+              <strong>dbt</strong> cleans it and builds a star schema - two fact tables
+              and three dimensions - with tests at every step. A <strong>Power BI</strong>
+              dashboard sits on top.
+            </p>
+          </div>
+        </div>
+ 
+        <div class="metrics-block">
+          <p class="card-section-title green">So Far</p>
+          <div class="metrics-row">
+            <div class="metric-box o">
+              <div class="metric-val">1.05M</div>
+              <div class="metric-label">Raw rows loaded</div>
+            </div>
+            <div class="metric-box b">
+              <div class="metric-val">58</div>
+              <div class="metric-label">dbt models &amp; tests pass</div>
+            </div>
+            <div class="metric-box g">
+              <div class="metric-val">5</div>
+              <div class="metric-label">Regions, 12 months</div>
+            </div>
+            <div class="metric-box o">
+              <div class="metric-val">29</div>
+              <div class="metric-label">Decisions logged</div>
+            </div>
+          </div>
+          <p class="metric-note">
+            Tests confirm exactly 288 five-minute intervals for every region on every
+            day, with no duplicates. The dashboard and write-up are being finished now.
+          </p>
+        </div>
+ 
+        <div class="card-divider"></div>
+ 
+        <div class="card-row">
+          <div>
+            <p class="card-section-title warm">Problems I Hit</p>
+            <p class="card-text">
+              - AEMO stamps each interval with its <em>end</em> time, so midnight
+              belonged to the day before. I labelled rows by start time to get a clean
+              288 per day.<br>
+              - Prices come every 5 minutes but weather only once a day. I kept them in
+              separate fact tables so a temperature is never repeated 288 times.<br>
+              - Sydney's weather station closed in 2020. I found its replacement at the
+              same site.<br>
+              - About a third of recent weather days aren't checked by BOM yet. I kept
+              them but carried the quality flag through.
+            </p>
+          </div>
+          <div>
+            <p class="card-section-title green">How I Worked</p>
+            <p class="card-text">
+              Each piece went through a <strong>review with my mentor</strong> before
+              it was merged, the same way a real data team works. Several of his
+              suggestions - like making re-runs safe and adding a demand-weighted
+              price - are now part of the design.<br><br>
+              Every choice is written down with its reason and its downside, so anyone
+              can rebuild the project from the README.
+            </p>
+          </div>
+        </div>
+ 
+        <div class="tags-block">
+          <div class="tags">
+            <span class="tag tag-o">SQL</span>
+            <span class="tag tag-o">PostgreSQL</span>
+            <span class="tag tag-b">dbt</span>
+            <span class="tag tag-b">Star Schema</span>
+            <span class="tag tag-g">Python ETL</span>
+            <span class="tag tag-g">Power BI</span>
+            <span class="tag tag-w">Data Testing</span>
+            <span class="tag tag-w">Git</span>
+          </div>
+        </div>
+ 
+        <div class="links-block">
+          <div class="card-links">
+            <a class="card-link" href="https://github.com/Sanjai229/nem-data-project" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- PROJECT 3 -->
       <div class="project-card card-orange">
-        <div class="card-number">02</div>
+        <div class="card-number">03</div>
         <h2 class="project-title">E-Commerce Sales &amp; Delivery Analysis in SQL</h2>
         <p class="project-subtitle">
           100,000 real orders analysed in MySQL - finding out why a fast-growing
@@ -863,9 +1006,9 @@
         </div>
       </div>
  
-      <!-- PROJECT 3 -->
+      <!-- PROJECT 4 -->
       <div class="project-card card-blue">
-        <div class="card-number">03</div>
+        <div class="card-number">04</div>
         <h2 class="project-title">LLM-based eCommerce Application</h2>
         <p class="project-subtitle">
           Three AI agents for an online phone store - writing ads, recommending
@@ -966,7 +1109,6 @@
             <span class="tag tag-b">TableLLM-7B</span>
             <span class="tag tag-b">Qwen3-4B</span>
             <span class="tag tag-g">Gradio</span>
-            <span class="tag tag-g">PyTorch</span>
             <span class="tag tag-w">Google Colab A100</span>
             <span class="tag tag-w">Python</span>
           </div>
@@ -986,9 +1128,9 @@
         </div>
       </div>
  
-      <!-- PROJECT 4 -->
+      <!-- PROJECT 5 -->
       <div class="project-card card-green">
-        <div class="card-number">04</div>
+        <div class="card-number">05</div>
         <h2 class="project-title">Delivery Performance Dashboard in Power BI</h2>
         <p class="project-subtitle">
           Turning the SQL findings into a one-page dashboard that tells leadership
@@ -999,7 +1141,7 @@
           <div>
             <p class="card-section-title green">The Problem</p>
             <p class="card-text">
-              Project 02 found that late deliveries push customers into leaving bad
+              Project 03 found that late deliveries push customers into leaving bad
               reviews. But a finding written in a report doesn't get acted on.<br><br>
               A manager doesn't have time to read a page of numbers. They need to open
               one screen and immediately see <strong>which states to deal with
